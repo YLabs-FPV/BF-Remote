@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../i18n/index.svelte";
   import { session } from "./session.svelte";
   import StatsPanel from "./StatsPanel.svelte";
 
@@ -20,16 +21,16 @@
 <div class="space-y-6">
   <div class="card rounded-2xl p-6 text-center sm:p-8">
     <div class="mb-4 flex items-center justify-center gap-2">
-      <h2 class="section-label">Your code</h2>
+      <h2 class="section-label">{t("active.yourCode")}</h2>
       {#if session.fcOnline}
         <span class="pill pill-success">
           <span class="h-2 w-2 rounded-full bg-current"></span>
-          Live
+          {t("active.live")}
         </span>
       {:else}
         <span class="pill pill-accent">
           <span class="h-2 w-2 rounded-full bg-current"></span>
-          FC offline
+          {t("active.fcOffline")}
         </span>
       {/if}
     </div>
@@ -45,17 +46,17 @@
         class="btn btn-primary"
         onclick={() => session.displayCode && copy(session.displayCode, "code")}
       >
-        {copied === "code" ? "Copied" : "Copy code"}
+        {copied === "code" ? t("common.copied") : t("active.copyCode")}
       </button>
       <button
         class="btn btn-ghost"
         onclick={() => session.shareUrl && copy(session.shareUrl, "url")}
       >
-        {copied === "url" ? "Copied" : "Copy link"}
+        {copied === "url" ? t("common.copied") : t("active.copyLink")}
       </button>
     </div>
     <p class="mt-4 text-sm text-[rgb(var(--color-text-muted))]">
-      Read this code to your helper, or send them the link.
+      {t("active.shareHint")}
     </p>
 
     {#if !session.fcOnline}
@@ -63,8 +64,7 @@
         class="mt-5 rounded-xl border border-[rgba(var(--color-accent),0.3)] bg-[rgba(var(--color-accent),0.1)] p-4 text-left"
       >
         <p class="mb-3 text-sm leading-relaxed text-[rgb(var(--color-text))]">
-          Flight controller disconnected - your helper was dropped, but the code
-          stays the same. Plug it back in and it reconnects automatically.
+          {t("active.disconnected")}
         </p>
         <button
           class="btn btn-primary w-full"
@@ -72,32 +72,32 @@
           disabled={session.reconnecting}
         >
           {session.reconnecting
-            ? "Reconnecting…"
-            : "Reconnect flight controller"}
+            ? t("active.reconnecting")
+            : t("active.reconnect")}
         </button>
         <button
           class="mt-2 w-full text-center text-xs text-[rgb(var(--color-text))] underline"
           onclick={() => session.reconnectFc(true)}
         >
-          Choose a different device
+          {t("active.chooseDevice")}
         </button>
       </div>
     {/if}
 
     <button class="btn btn-danger mt-6" onclick={() => session.stop()}>
-      End session
+      {t("active.end")}
     </button>
   </div>
 
   <div class="card flex items-center justify-center rounded-2xl px-6 py-4">
     {#if session.helpers.length === 0}
-      <span class="pill pill-muted">Waiting for a helper…</span>
+      <span class="pill pill-muted">{t("active.waiting")}</span>
     {:else}
       <span class="pill pill-success">
         <span class="h-2 w-2 rounded-full bg-current"></span>
         {session.helpers.length === 1
-          ? "Helper connected"
-          : `${session.helpers.length} helpers connected`}
+          ? t("active.helperConnected")
+          : t("active.helpersConnected", { count: session.helpers.length })}
       </span>
     {/if}
   </div>

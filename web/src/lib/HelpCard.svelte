@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { SessionStatus } from "@bf-remote/shared";
+  import { t } from "../i18n/index.svelte";
   import { isPartialCode, resolveInput } from "./code";
 
   let raw = $state("");
@@ -63,9 +64,9 @@
 </script>
 
 <div class="card flex flex-col rounded-2xl p-6 sm:p-8">
-  <h2 class="section-label mb-5">Help someone</h2>
+  <h2 class="section-label mb-5">{t("help.title")}</h2>
   <p class="mb-3 text-sm text-[rgb(var(--color-text-muted))]">
-    Enter the code they gave you, or paste the link.
+    {t("help.intro")}
   </p>
 
   <input
@@ -78,20 +79,20 @@
   />
 
   {#if invalid}
-    <p class="mt-2 text-sm text-red-500">That's not a valid code or link.</p>
+    <p class="mt-2 text-sm text-red-500">{t("help.invalid")}</p>
   {/if}
 
   {#if resolved}
     <div class="mt-3">
       {#if checking}
-        <span class="pill pill-muted">Checking…</span>
+        <span class="pill pill-muted">{t("help.checking")}</span>
       {:else if status?.fc}
         <span class="pill pill-success">
           <span class="h-2 w-2 rounded-full bg-current"></span>
-          Flight controller online
+          {t("help.online")}
         </span>
       {:else}
-        <span class="pill pill-muted">Not connected yet</span>
+        <span class="pill pill-muted">{t("help.notConnected")}</span>
       {/if}
     </div>
 
@@ -102,21 +103,20 @@
         {resolved.url}
       </code>
       <button class="btn btn-primary shrink-0" onclick={copy}>
-        {copied ? "Copied" : "Copy"}
+        {copied ? t("common.copied") : t("common.copy")}
       </button>
     </div>
     <p class="mt-3 text-sm leading-relaxed text-[rgb(var(--color-text-muted))]">
-      In <a
+      {t("help.instructionsBefore")} <a
         class="text-[rgb(var(--color-primary))] underline"
         href="https://app.betaflight.com/"
         target="_blank"
         rel="noopener noreferrer">Betaflight Configurator</a
-      >, open the connection dropdown, choose
-      <strong class="text-[rgb(var(--color-text))]">Manual</strong>, paste this
-      link, and press Connect.
+      >{t("help.instructionsMiddle")}
+      <strong class="text-[rgb(var(--color-text))]">Manual</strong>{t("help.instructionsAfter")}
       <br />
       <span class="text-[rgb(var(--color-text-muted))]"
-        >Expert mode must be enabled</span
+        >{t("help.expertMode")}</span
       >
     </p>
   {/if}
