@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../i18n/index.svelte";
   import { session } from "./session.svelte";
 
   let now = $state(Date.now());
@@ -26,18 +27,18 @@
   const rows = $derived.by(() => {
     now;
     return [
-      { label: "Relay latency", value: session.latencyMs === null ? "—" : `${session.latencyMs} ms` },
-      { label: "Uptime", value: duration(session.uptimeMs) },
-      { label: "From FC", value: bytes(session.bytesFromFc) },
-      { label: "To FC", value: bytes(session.bytesToFc) },
-      { label: "Helpers", value: String(session.helpers.length) },
-      { label: "FC link", value: session.fcOnline ? "online" : "offline" },
+      { label: t("stats.latency"), value: session.latencyMs === null ? "—" : `${session.latencyMs} ms` },
+      { label: t("stats.uptime"), value: duration(session.uptimeMs) },
+      { label: t("stats.fromFc"), value: bytes(session.bytesFromFc) },
+      { label: t("stats.toFc"), value: bytes(session.bytesToFc) },
+      { label: t("stats.helpers"), value: String(session.helpers.length) },
+      { label: t("stats.fcLink"), value: session.fcOnline ? t("stats.online") : t("stats.offline") },
     ];
   });
 </script>
 
 <div class="card rounded-2xl px-6 py-4">
-  <h2 class="section-label mb-4">Stats</h2>
+  <h2 class="section-label mb-4">{t("stats.title")}</h2>
   <dl class="grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
     {#each rows as row}
       <div class="flex items-center justify-between gap-4 border-b border-[rgb(var(--color-border))] pb-1">

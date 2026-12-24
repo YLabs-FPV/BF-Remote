@@ -1,13 +1,10 @@
 <script lang="ts">
+  import { t } from "../i18n/index.svelte";
   import { session } from "./session.svelte";
 
   const supported = session.serialSupported;
 
-  const steps = [
-    "Plug your flight controller into this computer.",
-    "Select it below and press Connect.",
-    "Read the code to your helper.",
-  ];
+  const steps = ["share.stepPlug", "share.stepSelect", "share.stepRead"];
 
   $effect(() => {
     if (supported) session.refreshPorts();
@@ -15,15 +12,15 @@
 </script>
 
 <div class="card flex flex-col rounded-2xl p-6 sm:p-8">
-  <h2 class="section-label mb-5">Share your quad</h2>
+  <h2 class="section-label mb-5">{t("share.title")}</h2>
 
   {#if !supported}
     <p
       class="mb-5 rounded-lg border border-[rgba(var(--color-accent),0.3)] bg-[rgba(var(--color-accent),0.1)] px-4 py-3 text-sm text-[rgb(var(--color-accent))]"
     >
-      This browser doesn't support Web Serial. Open the page in
-      <strong>Chrome</strong> or <strong>Edge</strong> on desktop to share a flight
-      controller.
+      {t("share.unsupportedBefore")}
+      <strong>Chrome</strong>
+      {t("share.unsupportedOr")} <strong>Edge</strong> {t("share.unsupportedAfter")}
     </p>
   {/if}
 
@@ -35,7 +32,7 @@
         >
           {i + 1}
         </span>
-        <span class="leading-snug">{step}</span>
+        <span class="leading-snug">{t(step)}</span>
       </li>
     {/each}
   </ol>
@@ -47,10 +44,10 @@
       disabled={!supported || session.ports.length === 0}
     >
       {#if session.ports.length === 0}
-        <option value={null}>No device - add one</option>
+        <option value={null}>{t("share.noDevice")}</option>
       {:else}
         {#each session.ports as port (port.id)}
-          <option value={port.id}>{port.label}</option>
+          <option value={port.id}>{port.label ?? t("share.serialDevice")}</option>
         {/each}
       {/if}
     </select>
@@ -59,20 +56,19 @@
       onclick={() => session.addDevice()}
       disabled={!supported}
     >
-      Add
+      {t("share.add")}
     </button>
   </div>
 
   <p class="mb-4 text-sm leading-relaxed text-[rgb(var(--color-text-muted))]">
-    Disconnect the flight controller and close Betaflight first - only one app
-    can talk to it at a time.
+    {t("share.closeOthers")}
   </p>
 
   {#if session.error}
     <p
       class="mb-4 rounded-lg border border-[rgba(var(--color-accent),0.3)] bg-[rgba(var(--color-accent),0.1)] px-4 py-3 text-sm text-[rgb(var(--color-accent))]"
     >
-      {session.error}
+      {t(session.error)}
     </p>
   {/if}
 
@@ -81,9 +77,9 @@
     onclick={() => session.start()}
     disabled={!supported}
   >
-    Connect flight controller
+    {t("share.connect")}
   </button>
   <p class="mt-3 text-center text-xs text-[rgb(var(--color-text-muted))]">
-    Requires Chrome or Edge on desktop.
+    {t("share.requirements")}
   </p>
 </div>

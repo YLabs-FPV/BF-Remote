@@ -1,0 +1,88 @@
+{
+  "languageSelector": {
+    "label": "Elegir idioma"
+  },
+  "themeToggle": {
+    "label": "Elegir tema",
+    "auto": "Auto",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "header": {
+    "by": "por",
+    "tagline": "Deja que alguien de confianza configure tu dron desde cualquier lugar con el Betaflight Configurator oficial"
+  },
+  "connecting": {
+    "message": "Conectando con tu controlador de vuelo…",
+    "cancel": "Cancelar"
+  },
+  "footer": {
+    "disclaimer": "Sin afiliación con Betaflight. Funciona con el Betaflight Configurator oficial.",
+    "source": "Código fuente en GitHub"
+  },
+  "common": {
+    "copy": "Copiar",
+    "copied": "Copiado"
+  },
+  "share": {
+    "title": "Comparte tu dron",
+    "unsupportedBefore": "Este navegador no es compatible con Web Serial. Abre la página en",
+    "unsupportedOr": "o",
+    "unsupportedAfter": "en un ordenador para compartir un controlador de vuelo.",
+    "stepPlug": "Conecta tu controlador de vuelo a este ordenador.",
+    "stepSelect": "Selecciónalo abajo y pulsa el botón de conectar.",
+    "stepRead": "Dile el código a quien te ayuda.",
+    "noDevice": "Sin dispositivo - añade uno",
+    "serialDevice": "Dispositivo serie",
+    "add": "Añadir",
+    "closeOthers": "Antes, desconecta el controlador de vuelo en Betaflight y cierra la aplicación - solo una aplicación puede comunicarse con él a la vez.",
+    "connect": "Conectar controlador de vuelo",
+    "requirements": "Requiere Chrome o Edge en un ordenador."
+  },
+  "help": {
+    "title": "Ayuda a alguien",
+    "intro": "Introduce el código que te dieron o pega el enlace.",
+    "invalid": "El código o enlace no es válido.",
+    "checking": "Comprobando…",
+    "online": "Controlador de vuelo en línea",
+    "notConnected": "Aún no está conectado",
+    "instructionsBefore": "En",
+    "instructionsMiddle": ", abre el menú desplegable de conexión, elige",
+    "instructionsAfter": ", pega este enlace y pulsa Conectar.",
+    "expertMode": "El modo experto debe estar activado"
+  },
+  "active": {
+    "yourCode": "Tu código",
+    "live": "En directo",
+    "fcOffline": "FC sin conexión",
+    "copyCode": "Copiar código",
+    "copyLink": "Copiar enlace",
+    "shareHint": "Dile este código a quien te ayuda o envíale el enlace.",
+    "disconnected": "Controlador de vuelo desconectado - se cortó la conexión con quien te ayuda, pero el código sigue siendo el mismo. Vuelve a enchufarlo y se reconectará automáticamente.",
+    "reconnecting": "Reconectando…",
+    "reconnect": "Reconectar controlador de vuelo",
+    "chooseDevice": "Elegir otro dispositivo",
+    "end": "Finalizar sesión",
+    "waiting": "Esperando ayuda…",
+    "helperConnected": "Ayudante conectado",
+    "helpersConnected": "{count} ayudantes conectados"
+  },
+  "stats": {
+    "title": "Estadísticas",
+    "latency": "Latencia del servidor",
+    "uptime": "Tiempo activo",
+    "fromFc": "Desde el FC",
+    "toFc": "Hacia el FC",
+    "helpers": "Ayudantes",
+    "fcLink": "Enlace con el FC",
+    "online": "en línea",
+    "offline": "sin conexión"
+  },
+  "errors": {
+    "noWebSerial": "Web Serial no está disponible. Usa Chrome o Edge en un ordenador.",
+    "relayUnreachable": "No se pudo contactar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
+    "openFailed": "No se pudo abrir el controlador de vuelo. Desconéctalo primero de Betaflight e inténtalo de nuevo.",
+    "reconnectFailed": "No se pudo reconectar con el controlador de vuelo.",
+    "relayConnection": "Error de conexión con el servidor."
+  }
+}

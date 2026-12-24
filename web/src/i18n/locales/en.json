@@ -1,0 +1,88 @@
+{
+  "languageSelector": {
+    "label": "Choose language"
+  },
+  "themeToggle": {
+    "label": "Choose theme",
+    "auto": "Auto",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "header": {
+    "by": "by",
+    "tagline": "Let someone you trust configure your quad from anywhere through the official Betaflight Configurator"
+  },
+  "connecting": {
+    "message": "Connecting to your flight controller…",
+    "cancel": "Cancel"
+  },
+  "footer": {
+    "disclaimer": "Not affiliated with Betaflight. Works with the official Betaflight Configurator.",
+    "source": "Source on GitHub"
+  },
+  "common": {
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "share": {
+    "title": "Share your quad",
+    "unsupportedBefore": "This browser doesn't support Web Serial. Open the page in",
+    "unsupportedOr": "or",
+    "unsupportedAfter": "on desktop to share a flight controller.",
+    "stepPlug": "Plug your flight controller into this computer.",
+    "stepSelect": "Select it below and press Connect.",
+    "stepRead": "Read the code to your helper.",
+    "noDevice": "No device - add one",
+    "serialDevice": "Serial device",
+    "add": "Add",
+    "closeOthers": "Disconnect the flight controller and close Betaflight first - only one app can talk to it at a time.",
+    "connect": "Connect flight controller",
+    "requirements": "Requires Chrome or Edge on desktop."
+  },
+  "help": {
+    "title": "Help someone",
+    "intro": "Enter the code they gave you, or paste the link.",
+    "invalid": "That's not a valid code or link.",
+    "checking": "Checking…",
+    "online": "Flight controller online",
+    "notConnected": "Not connected yet",
+    "instructionsBefore": "In",
+    "instructionsMiddle": ", open the connection dropdown, choose",
+    "instructionsAfter": ", paste this link, and press Connect.",
+    "expertMode": "Expert mode must be enabled"
+  },
+  "active": {
+    "yourCode": "Your code",
+    "live": "Live",
+    "fcOffline": "FC offline",
+    "copyCode": "Copy code",
+    "copyLink": "Copy link",
+    "shareHint": "Read this code to your helper, or send them the link.",
+    "disconnected": "Flight controller disconnected - your helper was dropped, but the code stays the same. Plug it back in and it reconnects automatically.",
+    "reconnecting": "Reconnecting…",
+    "reconnect": "Reconnect flight controller",
+    "chooseDevice": "Choose a different device",
+    "end": "End session",
+    "waiting": "Waiting for a helper…",
+    "helperConnected": "Helper connected",
+    "helpersConnected": "{count} helpers connected"
+  },
+  "stats": {
+    "title": "Stats",
+    "latency": "Relay latency",
+    "uptime": "Uptime",
+    "fromFc": "From FC",
+    "toFc": "To FC",
+    "helpers": "Helpers",
+    "fcLink": "FC link",
+    "online": "online",
+    "offline": "offline"
+  },
+  "errors": {
+    "noWebSerial": "Web Serial isn't available. Use Chrome or Edge on desktop.",
+    "relayUnreachable": "Couldn't reach the relay. Check your connection and try again.",
+    "openFailed": "Couldn't open the flight controller. Disconnect it from Betaflight first, then try again.",
+    "reconnectFailed": "Couldn't reconnect to the flight controller.",
+    "relayConnection": "Relay connection error."
+  }
+}

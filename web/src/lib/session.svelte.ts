@@ -15,9 +15,10 @@ const VENDOR_NAMES: Record<number, string> = {
   0x0403: "FTDI",
 };
 
-function portLabel(port: SerialPort): string {
+/** Null when the port has no USB info to name it by. */
+function portLabel(port: SerialPort): string | null {
   const info = port.getInfo();
-  if (info.usbVendorId == null) return "Serial device";
+  if (info.usbVendorId == null) return null;
   const hex = (n: number) => n.toString(16).toUpperCase().padStart(4, "0");
   const ids = `${hex(info.usbVendorId)}:${hex(info.usbProductId ?? 0)}`;
   const name = VENDOR_NAMES[info.usbVendorId];
@@ -27,12 +28,13 @@ function portLabel(port: SerialPort): string {
 class Session {
   status = $state<Status>("idle");
   code = $state<string | null>(null);
+  /** A translation key, or a raw message from the relay. Render it with `t()`. */
   error = $state<string | null>(null);
   peers = $state<Peer[]>([]);
   holder = $state<string | null>(null);
   fcOnline = $state(true);
   reconnecting = $state(false);
-  ports = $state<{ id: string; label: string }[]>([]);
+  ports = $state<{ id: string; label: string | null }[]>([]);
   selectedId = $state<string | null>(null);
 
   #ws: WebSocket | null = null;
@@ -145,7 +147,7 @@ class Session {
   async start(): Promise<void> {
     if (!navigator.serial) {
       this.status = "error";
-      this.error = "Web Serial isn't available. Use Chrome or Edge on desktop.";
+      this.error = "errors.noWebSerial";
       return;
     }
 
@@ -164,8 +166,7 @@ class Session {
       this.code = code;
       await this.#openWs(code);
     } catch {
-      this.error =
-        "Couldn't reach the relay. Check your connection and try again.";
+      this.error = "errors.relayUnreachable";
       this.status = "error";
       await this.#teardownAll();
       return;
@@ -174,8 +175,7 @@ class Session {
     try {
       await this.#attachSerial(port);
     } catch {
-      this.error =
-        "Couldn't open the flight controller. Disconnect it from Betaflight first, then try again.";
+      this.error = "errors.openFailed";
       this.status = "error";
       await this.#teardownAll();
     }
@@ -190,7 +190,7 @@ class Session {
     this.reconnecting = true;
     this.error = null;
     const ok = await this.#tryAttach(port, 3);
-    if (!ok) this.error = "Couldn't reconnect to the flight controller.";
+    if (!ok) this.error = "errors.reconnectFailed";
     this.reconnecting = false;
   }
 
@@ -304,7 +304,7 @@ class Session {
         }
       };
       ws.onerror = () => {
-        this.error = "Relay connection error.";
+        this.error = "errors.relayConnection";
       };
       ws.onclose = () => {
         this.#ws = null;
